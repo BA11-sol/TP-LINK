@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux Security | Vigilancia Premium en Vilcabamba</title>
+    <meta name="description"
+        content="Sistemas de vigilancia TP-Link Tapo profesionales. Instalación y soporte en Vilcabamba, Loja.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sora:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --accent: #06b6d4;
+            --success: #10b981;
+            --dark: #0f172a;
+            --dark-bg: #020617;
+            --card-light: #1e293b;
+            --border: #475569;
+            --text: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(180deg, var(--dark-bg) 0%, var(--dark) 50%, var(--dark-bg) 100%);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10, 13, 28, 0.85);
+            padding: 1rem 2rem;
+        }
+
+        .header-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        nav a:hover {
+            color: var(--white);
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-header {
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.6rem 1.3rem;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-header:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        /* Menú Hamburguesa */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 0.4rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0.5rem;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 2.5px;
+            background: var(--text);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* Nav Mobile */
+        .nav-mobile {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(10, 13, 28, 0.95);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+            backdrop-filter: blur(10px);
+            flex-direction: column;
+            padding: 1rem;
+            gap: 0.5rem;
+        }
+
+        .nav-mobile.active {
+            display: flex;
+        }
+
+        .nav-mobile a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-mobile a:hover {
+            color: var(--white);
+            background: var(--primary-light);
+            transform: translateX(5px);
+        }
+
+        /* ========== PLANES SECTION ========== */
+        .plans-section {
+            padding: 3rem 0 4rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            justify-content: center;
+        }
+
+        .logo-img {
+            width: 400px;
+            /* tamaño más grande */
+            height: 400px;
+            object-fit: contain;
+        }
+
+        .company-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .section-title {
+            font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+            color: var(--white);
+            max-width: 700px;
+            margin: 0.5rem 0;
+        }
+
+        .section-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            max-width: 500px;
+            margin: 0;
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .plan-card {
+            background: var(--card-light);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .plan-card:hover {
+            border-color: var(--primary-light);
+            background: rgba(30, 41, 59, 0.9);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.1);
+        }
+
+        .plan-card.featured {
+            border-color: var(--primary-light);
+            background: linear-gradient(135deg, rgba(30, 144, 255, 0.05) 0%, rgba(6, 182, 212, 0.05) 100%);
+            transform: scale(1.02);
+        }
+
+        .plan-card.featured:hover {
+            transform: scale(1.02) translateY(-4px);
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: -12px;
+            left: 2rem;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 0.35rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .plan-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.35rem;
+            color: var(--white);
+            margin-top: 0.3rem;
+        }
+
+        .plan-description {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            flex: 1;
+            line-height: 1.4;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 1.25rem;
+        }
+
+        .plan-features li {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+            line-height: 1.3;
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        .plan-features li::before {
+            content: "✓ ";
+            color: var(--success);
+            font-weight: 700;
+            margin-right: 0.75rem;
+        }
+
+        .plan-footer {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .plan-cta {
+            background: var(--primary-light);
+            color: var(--white);
+            padding: 0.65rem 1.25rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .plan-cta:hover {
+            background: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .plan-models {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        /* ========== PRODUCTOS ========== */
+        .products-section {
+            padding: 4rem 0;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .product-card {
+            background: var(--card-light);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            border-color: var(--primary-light);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(59, 130, 246, 0.1);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.05) 0%, rgba(6, 182, 212, 0.05) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-img-circle {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 3px solid rgba(59, 130, 246, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .product-img-circle img {
+            width: 90%;
+            height: 90%;
+            object-fit: contain;
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover .product-img-circle {
+            transform: scale(1.12);
+            border-color: var(--primary-light);
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .product-card:hover .product-img-circle img {
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--primary-light);
+            color: var(--white);
+            padding: 0.35rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .product-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+
+        .product-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            flex: 1;
+            line-height: 1.5;
+        }
+
+        .product-specs {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .spec {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        .spec-label {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .spec-value {
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .product-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        /* ========== SERVICIOS ========== */
+        .services-section {
+            padding: 4rem 0;
+            background: rgba(15, 23, 42, 0.5);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: var(--card-light);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            border-color: var(--primary-light);
+            transform: translateY(-4px);
+            background: rgba(30, 41, 59, 0.9);
+        }
+
+        .service-icon {
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: radial-gradient(circle at top, #1e3a5f, #0b1d33);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .service-icon::before {
+            content: "";
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            border: 2px solid rgba(80, 150, 255, 0.35);
+        }
+
+        .service-icon img {
+            width: 75%;
+            height: 75%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #fff;
+            padding: 6px;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.05);
+        }
+
+        .service-card:hover .service-icon::before {
+            border-color: #4da3ff;
+        }
+
+        .service-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+
+        .service-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ========== BENEFICIOS ========== */
+        .benefits-section {
+            padding: 4rem 0;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-card {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .benefit-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: rgba(59, 130, 246, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--primary-light);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .benefit-content h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+
+        .benefit-content p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ========== CTA SECTION ========== */
+        .cta-section {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent) 100%);
+            border-radius: 16px;
+            margin-bottom: 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            color: var(--white);
+            margin-bottom: 0.75rem;
+        }
+
+        .cta-section p {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-cta-white {
+            background: var(--white);
+            color: var(--primary);
+            padding: 0.875rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-cta-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-cta-outline {
+            background: transparent;
+            color: var(--white);
+            padding: 0.875rem 2rem;
+            border: 2px solid var(--white);
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-cta-outline:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        /* ========== FLOATING WHATSAPP ========== */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9999;
+        }
+
+        .floating-whatsapp a {
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 30px rgba(37, 211, 102, 0.45);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .floating-whatsapp a:hover {
+            transform: scale(1.08);
+            box-shadow: 0 18px 40px rgba(37, 211, 102, 0.65);
+        }
+
+        .floating-whatsapp img {
+            width: 28px;
+            height: 28px;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6);
+            }
+
+            70% {
+                box-shadow: 0 0 0 18px rgba(37, 211, 102, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        .floating-whatsapp a {
+            animation: pulse 2.5s infinite;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 3rem 0 1.5rem;
+            background: rgba(15, 23, 42, 0.3);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 2rem;
+        }
+
+        .footer-col h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .footer-col a,
+        .footer-col p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.75rem;
+            transition: color 0.2s;
+        }
+
+        .footer-col a:hover {
+            color: var(--primary-light);
+        }
+
+        .footer-bottom {
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .logo-img {
+                width: 65px;
+                height: 65px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo-img {
+                width: 55px;
+                height: 55px;
+            }
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            .header-inner {
+                justify-content: space-between;
+                gap: 1rem;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            nav a {
+                font-size: 0.85rem;
+                padding: 0.4rem 0.8rem;
+            }
+
+            .plans-section,
+            .products-section,
+            .services-section,
+            .benefits-section {
+                padding: 2.5rem 0;
+            }
+
+            .section-header {
+                margin-bottom: 1.5rem;
+                gap: 0.6rem;
+            }
+
+            .section-title {
+                font-size: clamp(1.3rem, 3vw, 1.8rem);
+            }
+
+            .section-subtitle {
+                font-size: 0.85rem;
+            }
+
+            .plan-card.featured {
+                transform: scale(1);
+            }
+
+            .plan-card.featured:hover {
+                transform: translateY(-4px);
+            }
+
+            .cta-section {
+                margin-bottom: 2.5rem;
+                padding: 2.5rem 1.5rem;
+            }
+
+            .cta-section h2 {
+                font-size: 1.5rem;
+            }
+
+            .cta-section p {
+                font-size: 0.9rem;
+            }
+
+            .floating-whatsapp a {
+                width: 52px;
+                height: 52px;
+            }
+
+            .floating-whatsapp img {
+                width: 24px;
+                height: 24px;
+            }
+
+            .service-icon {
+                width: 100px;
+                height: 100px;
+            }
+
+            .logo-img {
+                width: 45px;
+                height: 45px;
+            }
+
+            .company-name {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-inner {
+                padding: 0 1rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .plans-grid,
+            .products-grid,
+            .services-grid,
+            .benefits-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .logo-img {
+                width: 40px;
+                height: 40px;
+            }
+
+            .company-name {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            }
+
+            .cta-section {
+                padding: 2rem 1rem;
+            }
+
+            .cta-section h2 {
+                font-size: 1.3rem;
+            }
+
+            .footer-grid {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ========== HEADER ========== -->
+    <header>
+        <div class="header-inner">
+            <div style="width: 100%;"></div>
+            <nav>
+                <a href="#planes">Planes</a>
+                <a href="#productos">Productos</a>
+                <a href="#servicios">Servicios</a>
+                <a href="https://wa.me/593969363714?text=Hola%20Linux%20Security" class="btn-header"
+                    target="_blank">Contacto</a>
+            </nav>
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <nav class="nav-mobile" id="nav-mobile">
+            <a href="#planes" onclick="closeMenu()">Planes</a>
+            <a href="#productos" onclick="closeMenu()">Productos</a>
+            <a href="#servicios" onclick="closeMenu()">Servicios</a>
+            <a href="https://wa.me/593969363714?text=Hola%20Linux%20Security" class="btn-header" target="_blank"
+                onclick="closeMenu()">Contacto</a>
+        </nav>
+    </header>
+
+    <!-- ========== PLANES (CON LOGO) ========== -->
+    <section class="plans-section" id="planes">
+        <div class="container">
+            <div class="section-header">
+                <!-- Logo + nombre de empresa AQUÍ -->
+                <div class="logo-container">
+                    <img src="img/logo_negro_sf.png" alt="Linux Security" class="logo-img">
+                    <span class="company-name">Linux Security</span>
+                </div>
+
+                <h2 class="section-title">Planes para Tu Medida</h2>
+                <p class="section-subtitle">Elige la solución perfecta para tu hogar o negocio</p>
+            </div>
+
+            <div class="plans-grid">
+                <!-- Plan Hogar -->
+                <div class="plan-card">
+                    <h3 class="plan-title">Plan Hogar</h3>
+                    <p class="plan-description">Protección esencial para tu familia y seguridad del hogar</p>
+
+                    <ul class="plan-features">
+                        <li>Vigilancia interior y exterior</li>
+                        <li>Detección inteligente de movimiento</li>
+                        <li>Audio bidireccional</li>
+                        <li>Acceso desde smartphone</li>
+                        <li>Almacenamiento en nube</li>
+                        <li>Notificaciones en tiempo real</li>
+                        <li>Configuración sencilla</li>
+                    </ul>
+
+                    <div class="plan-footer">
+                        <a href="https://wa.me/593969363714?text=Estoy%20interesado%20en%20el%20Plan%20Hogar"
+                            class="plan-cta" target="_blank">Conocer Plan</a>
+                        <p class="plan-models">C100, C110, C200, C120, C400S2</p>
+                    </div>
+                </div>
+
+                <!-- Plan Profesional (Destacado) -->
+                <div class="plan-card featured">
+                    <div class="plan-badge">Más Popular</div>
+                    <h3 class="plan-title">Plan Profesional</h3>
+                    <p class="plan-description">Seguridad empresarial completa con vigilancia 24/7</p>
+
+                    <ul class="plan-features">
+                        <li>Vigilancia 24/7 profesional</li>
+                        <li>Sistema NVR con disco duro</li>
+                        <li>Múltiples cámaras coordinadas</li>
+                        <li>Grabación continua local</li>
+                        <li>Cámaras PTZ 360°</li>
+                        <li>Seguimiento inteligente IA</li>
+                        <li>Monitor de vigilancia</li>
+                        <li>Alertas instantáneas</li>
+                        <li>Soporte técnico prioritario</li>
+                    </ul>
+
+                    <div class="plan-footer">
+                        <a href="https://wa.me/593969363714?text=Estoy%20interesado%20en%20el%20Plan%20Profesional"
+                            class="plan-cta" target="_blank">Solicitar Demo</a>
+                        <p class="plan-models">C500, C530WS, EZVIZ H90, H9C, H8C</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PRODUCTOS ========== -->
+    <section class="products-section" id="productos">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Catálogo de Cámaras</h2>
+                <p class="section-subtitle">Soluciones inteligentes en videovigilancia</p>
+            </div>
+
+            <div class="products-grid">
+                <!-- TP-Link Tapo C100 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-badge">Interior</div>
+                        <div class="product-img-circle">
+                            <img src="img/tplinkc100.jpeg" alt="TP-Link Tapo C100">
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">TP-Link Tapo C100</h3>
+                        <p class="product-subtitle">Seguridad interior sencilla y económica</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <span class="spec-label">Resolución</span>
+                                <span class="spec-value">1080p HD</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Detección</span>
+                                <span class="spec-value">Movimiento</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Audio</span>
+                                <span class="spec-value">Bidireccional</span>
+                            </div>
+                        </div>
+                        <div class="product-tags">
+                            <span class="tag">Interior</span>
+                            <span class="tag">Básica</span>
+                            <span class="tag">App Tapo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TP-Link Tapo C200 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-badge">Interior PT</div>
+                        <div class="product-img-circle">
+                            <img src="img/tplinkc200.jpeg" alt="TP-Link Tapo C200">
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">TP-Link Tapo C200</h3>
+                        <p class="product-subtitle">Cobertura total de interiores sin puntos ciegos</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <span class="spec-label">Movimiento</span>
+                                <span class="spec-value">Pan / Tilt</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Visión</span>
+                                <span class="spec-value">Nocturna</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Audio</span>
+                                <span class="spec-value">Bidireccional</span>
+                            </div>
+                        </div>
+                        <div class="product-tags">
+                            <span class="tag">360°</span>
+                            <span class="tag">Interior</span>
+                            <span class="tag">PT</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TP-Link Tapo C120 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-badge">Interior / Exterior</div>
+                        <div class="product-img-circle">
+                            <img src="img/tplinkc120.jpeg" alt="TP-Link Tapo C120">
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">TP-Link Tapo C120</h3>
+                        <p class="product-subtitle">Alta definición 2K para uso interior y exterior</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <span class="spec-label">Resolución</span>
+                                <span class="spec-value">2K QHD</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Visión Nocturna</span>
+                                <span class="spec-value">Color (Starlight)</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Protección</span>
+                                <span class="spec-value">IP66</span>
+                            </div>
+                        </div>
+                        <div class="product-tags">
+                            <span class="tag">2K</span>
+                            <span class="tag">Exterior</span>
+                            <span class="tag">IA</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TP-Link Tapo C500 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-badge">Exterior PT</div>
+                        <div class="product-img-circle">
+                            <img src="img/tplinkc500.jpeg" alt="TP-Link Tapo C500">
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">TP-Link Tapo C500</h3>
+                        <p class="product-subtitle">Cobertura exterior completa con rotación 360°</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <span class="spec-label">Resolución</span>
+                                <span class="spec-value">1080p Full HD</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Rotación</span>
+                                <span class="spec-value">360° / 130°</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Protección</span>
+                                <span class="spec-value">IP65</span>
+                            </div>
+                        </div>
+                        <div class="product-tags">
+                            <span class="tag">Exterior</span>
+                            <span class="tag">360°</span>
+                            <span class="tag">Alarma</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EZVIZ H8C -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-badge">Exterior 2K</div>
+                        <div class="product-img-circle">
+                            <img src="img/8ceze.jpg" alt="EZVIZ H8C">
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">EZVIZ H8C</h3>
+                        <p class="product-subtitle">Cámara panorámica exterior 360° con IA</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <span class="spec-label">Resolución</span>
+                                <span class="spec-value">2K / 3–4 MP</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">IA</span>
+                                <span class="spec-value">Personas</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Almacenamiento</span>
+                                <span class="spec-value">Local / Nube</span>
+                            </div>
+                        </div>
+                        <div class="product-tags">
+                            <span class="tag">2K</span>
+                            <span class="tag">360°</span>
+                            <span class="tag">Exterior</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EZVIZ H80F -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-badge">Profesional</div>
+                        <div class="product-img-circle">
+                            <img src="img/ezeizh80f.jpeg" alt="EZVIZ H80F">
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">EZVIZ H80F</h3>
+                        <p class="product-subtitle">Triple lente con zoom inteligente y detección avanzada</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <span class="spec-label">Resolución</span>
+                                <span class="spec-value">4 MP</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Lentes</span>
+                                <span class="spec-value">Triple</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">IA</span>
+                                <span class="spec-value">Personas / Vehículos</span>
+                            </div>
+                        </div>
+                        <div class="product-tags">
+                            <span class="tag">Profesional</span>
+                            <span class="tag">Zoom</span>
+                            <span class="tag">PT</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EZVIZ H9C -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-badge">Doble Lente</div>
+                        <div class="product-img-circle">
+                            <img src="img/ezvizh9c.jpeg" alt="EZVIZ H9C">
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">EZVIZ H9C</h3>
+                        <p class="product-subtitle">Panorámica 360° con seguimiento inteligente</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <span class="spec-label">Resolución</span>
+                                <span class="spec-value">3 MP + 3 MP</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Giro</span>
+                                <span class="spec-value">360°</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">IA</span>
+                                <span class="spec-value">Seguimiento</span>
+                            </div>
+                        </div>
+                        <div class="product-tags">
+                            <span class="tag">Doble Lente</span>
+                            <span class="tag">Panorámica</span>
+                            <span class="tag">IA</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EZVIZ H90 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-badge">Profesional 8MP</div>
+                        <div class="product-img-circle">
+                            <img src="img/ezvizh9c1.jpeg" alt="EZVIZ H90">
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">EZVIZ H90</h3>
+                        <p class="product-subtitle">Vigilancia profesional de alta resolución 8 MP</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <span class="spec-label">Resolución</span>
+                                <span class="spec-value">8 MP</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Lentes</span>
+                                <span class="spec-value">Doble</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Cobertura</span>
+                                <span class="spec-value">360°</span>
+                            </div>
+                        </div>
+                        <div class="product-tags">
+                            <span class="tag">8MP</span>
+                            <span class="tag">Profesional</span>
+                            <span class="tag">PT</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EZVIZ H90 Variante -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-badge">Profesional 8MP</div>
+                        <div class="product-img-circle">
+                            <img src="img/ezeizh90.jpeg" alt="EZVIZ H90">
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">EZVIZ H90</h3>
+                        <p class="product-subtitle">Vigilancia profesional de alta resolución 8 MP</p>
+                        <div class="product-specs">
+                            <div class="spec">
+                                <span class="spec-label">Resolución</span>
+                                <span class="spec-value">8 MP</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Lentes</span>
+                                <span class="spec-value">Doble</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Cobertura</span>
+                                <span class="spec-value">360°</span>
+                            </div>
+                        </div>
+                        <div class="product-tags">
+                            <span class="tag">8MP</span>
+                            <span class="tag">Profesional</span>
+                            <span class="tag">PT</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SERVICIOS ========== -->
+    <section class="services-section" id="servicios">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Servicios Adicionales</h2>
+                <p class="section-subtitle">Soluciones integrales de seguridad y conectividad</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <img src="img/servicios/fibra.jpeg" alt="Instalación de Fibra">
+                    </div>
+                    <h3>Instalación de Fibra</h3>
+                    <p>Conexión ultrarrápida para vigilancia sin interrupciones.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <img src="img/servicios/repetidor.jpg" alt="Repetidor Wi-Fi">
+                    </div>
+                    <h3>Repetidor Wi-Fi</h3>
+                    <p>Amplía cobertura en zonas remotas de tu propiedad.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <img src="img/servicios/acces-point.jpeg" alt="Access Point">
+                    </div>
+                    <h3>Access Point</h3>
+                    <p>Red Wi-Fi profesional para instalaciones empresariales.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <img src="img/servicios/nvr.jpeg" alt="Sistema NVR">
+                    </div>
+                    <h3>Sistema NVR</h3>
+                    <p>Vigilancia 24/7 con almacenamiento local y nube.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <img src="img/servicios/configuracion.jpeg" alt="Configuración">
+                    </div>
+                    <h3>Configuración</h3>
+                    <p>Instalación y configuración completa de aplicaciones.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <img src="img/servicios/soporte-tecnico.jpeg" alt="Soporte Técnico">
+                    </div>
+                    <h3>Soporte Técnico</h3>
+                    <p>Asistencia profesional disponible en Vilcabamba.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== BENEFICIOS ========== -->
+    <section class="benefits-section" id="beneficios">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">¿Por Qué Elegirnos?</h2>
+                <p class="section-subtitle">Experiencia y confiabilidad garantizada</p>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-content">
+                        <h3>Distribuidor Autorizado</h3>
+                        <p>Productos 100% originales con garantía oficial del fabricante.</p>
+                    </div>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-content">
+                        <h3>Instalación Profesional</h3>
+                        <p>Técnicos certificados con experiencia en sistemas de seguridad.</p>
+                    </div>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-content">
+                        <h3>Configuración Experta</h3>
+                        <p>Configuramos completamente tu sistema para máximo rendimiento.</p>
+                    </div>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-content">
+                        <h3>Capacitación Incluida</h3>
+                        <p>Te enseñamos a usar todas las funciones y características.</p>
+                    </div>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-content">
+                        <h3>Soporte Local</h3>
+                        <p>Asistencia rápida y confiable disponible en Vilcabamba.</p>
+                    </div>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-content">
+                        <h3>Precios Competitivos</h3>
+                        <p>Excelente relación calidad-precio con opciones de pago flexible.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Sobre Linux Security</h4>
+                <p>Distribuidor autorizado de sistemas de vigilancia TP-Link Tapo y EZVIZ en Vilcabamba, Loja.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <a href="https://wa.me/593969363714" target="_blank">WhatsApp: +593 96 9363714</a>
+                <a href="mailto:diegoleofloresp@gmail.com">Email: diegoleofloresp@gmail.com</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Ubicación</h4>
+                <p>Vilcabamba, Loja, Ecuador</p>
+                <p>Lunes a Viernes: 9:00 AM - 6:00 PM</p>
+                <p>Sábados: 9:00 AM - 1:00 PM</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Linux Security - Vilcabamba, Loja. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- ========== FLOATING WHATSAPP BUTTON ========== -->
+    <div class="floating-whatsapp">
+        <a href="https://wa.me/593969363714?text=Hola%20Linux%20Security%2C%20me%20gustaría%20más%20información"
+            target="_blank" aria-label="Contactar por WhatsApp">
+            <img src="img/servicios/WhatsApp.svg.webp" alt="WhatsApp">
+        </a>
+    </div>
+
+    <!-- SCRIPT PARA MENÚ HAMBURGUESA -->
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navMobile = document.getElementById('nav-mobile');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMobile.classList.toggle('active');
+        });
+
+        function closeMenu() {
+            hamburger.classList.remove('active');
+            navMobile.classList.remove('active');
+        }
+
+        // Cerrar menú al hacer click en el documento
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('header')) {
+                closeMenu();
+            }
+        });
+    </script>
+</body>
+
+</html>
